@@ -10,7 +10,7 @@
     <RootNamespace>Nabiz</RootNamespace>
     <Product>Nabız</Product>
     <AssemblyTitle>Nabız</AssemblyTitle>
-    <Version>1.4.0</Version>
+    <Version>1.5.0</Version>
     <ApplicationIcon>nabiz.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Prefer32Bit>false</Prefer32Bit>

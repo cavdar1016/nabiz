@@ -117,6 +117,9 @@ namespace Nabiz
         public override string HalfSecond => "0.5 s";
         public override string OneSecond => "1 s";
         public override string TwoSeconds => "2 s";
+        public override string NetUnitLabel => "Network speed unit";
+        public override string NetBitsHint => "Megabits: the unit used for internet plans";
+        public override string NetBytesHint => "Megabytes: the unit shown when downloading files (100 Mbps ≈ 12 MB/s)";
         public override string AlertLabel => "Color alert level";
         public override string AlertHint => "The color changes when CPU, GPU or RAM reaches this percentage";
         public override string AlertSliderName => "Alert level";

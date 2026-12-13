@@ -532,7 +532,7 @@ namespace Nabiz
                 t.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
                 return Math.Ceiling(t.DesiredSize.Width) + 1;
             }
-            if (!IsPercent(m)) return Measure(Rate(88.8 * Megabyte, out string unit) + " " + unit, FontWeights.SemiBold, FontSize * scale);
+            if (!IsPercent(m)) return Measure(Rate(m, InBits(m) ? 88.8e6 / 8 : 88.8 * Megabyte, out string unit) + " " + unit, FontWeights.SemiBold, FontSize * scale);
             double percent = Measure(Texts.Now.Percent(100), FontWeights.SemiBold, FontSize * scale);
             return m == Metric.Ram ? percent + FontSize * 0.5 + Measure(Gigabytes(88.8 * 1024 * Megabyte), FontWeights.Normal, FontSize) : percent;
         }
@@ -638,7 +638,7 @@ namespace Nabiz
                 bool ok = r.State == ReadingState.Ok, percent = IsPercent(row.Metric);
                 string number = r.State == ReadingState.Unavailable ? "N/A" : "–", unit = "";
                 if (ok && percent) number = Texts.Now.Percent((int)Math.Round(r.Value));
-                else if (ok) number = Rate(r.Value, out unit);
+                else if (ok) number = Rate(row.Metric, r.Value, out unit);
                 row.Number.Text = number;
                 row.Unit.Text = unit.Length > 0 ? row.UnitPrefix + unit : "";
                 if (row.Metric == Metric.Ram)
@@ -685,16 +685,27 @@ namespace Nabiz
             return step * Megabyte;
         }
 
-        private static string Rate(double bytes, out string unit)
+        private bool InBits(Metric m) => _settings.NetInBits && (m == Metric.NetDown || m == Metric.NetUp);
+
+        private string Rate(Metric m, double bytes, out string unit)
         {
+            if (InBits(m))
+            {
+                // İnternet paketleri gibi ondalık: 1 Mbps = 1.000.000 bit/sn.
+                double kilobits = bytes * 8 / 1000;
+                unit = kilobits < 999.5 ? "Kbps" : kilobits < 999500 ? "Mbps" : "Gbps";
+                return Short(unit == "Kbps" ? kilobits : unit == "Mbps" ? kilobits / 1e3 : kilobits / 1e6, unit == "Kbps");
+            }
             double value = bytes / 1024;
             string size = "KB";
             if (value >= 999.5) { value /= 1024; size = "MB"; }
             if (value >= 999.5) { value /= 1024; size = "GB"; }
             unit = size + Texts.Now.PerSecond;
-            bool whole = size == "KB" || value >= 99.95;
-            return value.ToString(whole ? "0" : "0.0", Texts.Now.Culture);
+            return Short(value, size == "KB");
         }
+
+        private static string Short(double value, bool whole) =>
+            value.ToString(whole || value >= 99.95 ? "0" : "0.0", Texts.Now.Culture);
 
         private static string Gigabytes(double bytes) => (bytes / (1024 * Megabyte)).ToString("0.0", Texts.Now.Culture) + " GB";
 

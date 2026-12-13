@@ -117,6 +117,9 @@ namespace Nabiz
         public override string HalfSecond => "0,5 sn";
         public override string OneSecond => "1 sn";
         public override string TwoSeconds => "2 sn";
+        public override string NetUnitLabel => "Ağ hızı birimi";
+        public override string NetBitsHint => "Megabit: internet paketlerindeki birim";
+        public override string NetBytesHint => "Megabayt: dosya indirirken görünen birim (100 Mbps ≈ 12 MB/sn)";
         public override string AlertLabel => "Renkli uyarı eşiği";
         public override string AlertHint => "CPU, GPU veya RAM bu yüzdeye ulaşınca renk değişir";
         public override string AlertSliderName => "Uyarı eşiği";

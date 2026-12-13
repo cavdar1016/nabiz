@@ -43,7 +43,7 @@ So far it has only been tested on one PC (Windows 10 22H2, Intel + NVIDIA). If s
 
 - **CPU:** the same counter as Task Manager (% Processor Utility).
 - **GPU:** load of the card's busiest engine.
-- **Network:** total of the physical adapters. VPN and virtual adapters are skipped to avoid counting traffic twice.
+- **Network:** total of the physical adapters. VPN and virtual adapters are skipped to avoid counting traffic twice. Speed is shown in Mbps; you can switch to MB/s in settings.
 - **Disk and network drawings:** speed has no natural maximum, so they scale to the highest of the last 120 samples. You can set a fixed maximum in settings.
 - Drawings do not move for changes of up to 2%; the text always shows the exact value.
 

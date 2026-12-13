@@ -89,6 +89,8 @@ namespace Nabiz
             OnPick(Fast, () => _settings.IntervalMs = 500);
             OnPick(Normal, () => _settings.IntervalMs = 1000);
             OnPick(Slow, () => _settings.IntervalMs = 2000);
+            OnPick(NetBits, () => _settings.NetInBits = true);
+            OnPick(NetBytes, () => _settings.NetInBits = false);
 
             OnSlide(FontSlider, v => _settings.FontSize = v);
             OnSlide(OpacitySlider, v => _settings.Transparency = v);
@@ -123,6 +125,8 @@ namespace Nabiz
             Fast.IsChecked = _settings.IntervalMs == 500;
             Normal.IsChecked = _settings.IntervalMs == 1000;
             Slow.IsChecked = _settings.IntervalMs == 2000;
+            NetBits.IsChecked = _settings.NetInBits;
+            NetBytes.IsChecked = !_settings.NetInBits;
             FontSlider.Value = _settings.FontSize;
             OpacitySlider.Value = _settings.Transparency;
             BackSlider.Value = _settings.BackgroundTransparency;
@@ -269,6 +273,7 @@ namespace Nabiz
             _settings.ShowGraph = d.ShowGraph;
             _settings.Animate = d.Animate;
             _settings.IntervalMs = d.IntervalMs;
+            _settings.NetInBits = d.NetInBits;
             _settings.AlertEnabled = d.AlertEnabled;
             _settings.AlertPercent = d.AlertPercent;
             _settings.Locked = d.Locked;

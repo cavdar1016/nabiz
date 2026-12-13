@@ -33,6 +33,7 @@ namespace Nabiz
         [DataMember(Order = 25)] public bool NetDown;
         [DataMember(Order = 26)] public bool NetUp;
         [DataMember(Order = 30)] public int IntervalMs;
+        [DataMember(Order = 30)] public bool NetInBits; // ağ hızı Mbps; değilse MB/sn
         [DataMember(Order = 31)] public bool AlertEnabled;
         [DataMember(Order = 32)] public int AlertPercent;
         [DataMember(Order = 40)] public bool Locked;
@@ -65,7 +66,7 @@ namespace Nabiz
             Layout = "panel";
             Transparency = 0; BackgroundTransparency = 15; FontSize = 13; ShowGraph = true; Animate = true;
             Cpu = Gpu = Ram = DiskRead = DiskWrite = NetDown = NetUp = true;
-            IntervalMs = 1000; AlertEnabled = true; AlertPercent = 90;
+            IntervalMs = 1000; NetInBits = true; AlertEnabled = true; AlertPercent = 90;
             HiddenGpus = new List<string>();
             CpuStyle = Styles.Gauge;
             GpuStyle = Styles.Gauge;

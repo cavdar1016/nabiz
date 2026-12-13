@@ -94,6 +94,9 @@ namespace Nabiz
         public abstract string HalfSecond { get; }
         public abstract string OneSecond { get; }
         public abstract string TwoSeconds { get; }
+        public abstract string NetUnitLabel { get; }
+        public abstract string NetBitsHint { get; }
+        public abstract string NetBytesHint { get; }
         public abstract string AlertLabel { get; }
         public abstract string AlertHint { get; }
         public abstract string AlertSliderName { get; }

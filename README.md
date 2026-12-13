@@ -43,7 +43,7 @@ Windows 10 1607 veya üstü. GPU değeri için 1709+ ve güncel ekran kartı sü
 
 - **CPU:** Görev Yöneticisi ile aynı sayaç (% Processor Utility).
 - **GPU:** kartın en yoğun motorunun yükü.
-- **Ağ:** fiziksel kartların toplamı. VPN ve sanal kartlar çift saymamak için atlanır.
+- **Ağ:** fiziksel kartların toplamı. VPN ve sanal kartlar çift saymamak için atlanır. Hız Mbps olarak gösterilir; ayarlardan MB/sn seçilebilir.
 - **Disk ve ağ çizimleri:** hızın doğal bir tavanı olmadığı için son 120 ölçümün en yükseğine göre ölçeklenir. Ayarlardan sabit bir tavan yazılabilir.
 - %2'ye kadar olan oynamalarda çizimler kıpırdamaz; kesin değer yazıdadır.
 

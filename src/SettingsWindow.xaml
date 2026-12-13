@@ -357,6 +357,7 @@
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="36"/>
+                            <RowDefinition Height="36"/>
                             <RowDefinition Height="32"/>
                         </Grid.RowDefinitions>
                         <TextBlock Text="{Binding IntervalLabel}" VerticalAlignment="Center"/>
@@ -365,10 +366,15 @@
                             <RadioButton x:Name="Normal" Style="{StaticResource Segment}" GroupName="Interval" Content="{Binding OneSecond}"/>
                             <RadioButton x:Name="Slow" Style="{StaticResource Segment}" GroupName="Interval" Content="{Binding TwoSeconds}"/>
                         </StackPanel>
-                        <CheckBox x:Name="AlertBox" Grid.Row="1" Content="{Binding AlertLabel}" Margin="0" VerticalAlignment="Center"
+                        <TextBlock Grid.Row="1" Text="{Binding NetUnitLabel}" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <RadioButton x:Name="NetBits" Style="{StaticResource Segment}" GroupName="NetUnit" Content="Mbps" ToolTip="{Binding NetBitsHint}"/>
+                            <RadioButton x:Name="NetBytes" Style="{StaticResource Segment}" GroupName="NetUnit" Content="{Binding MegabytesPerSecond}" ToolTip="{Binding NetBytesHint}"/>
+                        </StackPanel>
+                        <CheckBox x:Name="AlertBox" Grid.Row="2" Content="{Binding AlertLabel}" Margin="0" VerticalAlignment="Center"
                                   ToolTip="{Binding AlertHint}"/>
-                        <Slider x:Name="AlertSlider" Grid.Row="1" Grid.Column="1" Minimum="50" Maximum="100" TickFrequency="5" SmallChange="5" AutomationProperties.Name="{Binding AlertSliderName}"/>
-                        <TextBlock x:Name="AlertText" Grid.Row="1" Grid.Column="2" TextAlignment="Right" VerticalAlignment="Center"/>
+                        <Slider x:Name="AlertSlider" Grid.Row="2" Grid.Column="1" Minimum="50" Maximum="100" TickFrequency="5" SmallChange="5" AutomationProperties.Name="{Binding AlertSliderName}"/>
+                        <TextBlock x:Name="AlertText" Grid.Row="2" Grid.Column="2" TextAlignment="Right" VerticalAlignment="Center"/>
                     </Grid>
 
                     <TextBlock Style="{StaticResource Heading}" Text="{Binding LimitHeading}"/>
