@@ -23,15 +23,18 @@ Kendi ihtiyacım için yaptım; belki başkasının da işine yarar diye paylaş
 
 ## Kullanım
 
-[Releases](https://github.com/cavdar1016/nabiz/releases) sayfasından `Nabiz.exe`'yi indirip çalıştır. Tek dosyadır; kurulum ve yönetici izni istemez.
+[Releases](https://github.com/cavdar1016/nabiz/releases) sayfasından birini indir. İkisi de yönetici izni istemez:
 
-Exe imzalı olmadığı için Windows SmartScreen ilk açılışta uyarı gösterebilir. İstersen kaynak kodundan kendin derleyebilirsin.
+- **`NabizSetup.exe` (kurulum):** Başlat menüsüne ekler; istersen masaüstü kısayolu koyar ve Windows ile başlatır. Güncellemek için yeni sürümü üstüne kur, ayarların korunur. Ayarlar → Uygulamalar'dan kaldırılır.
+- **`Nabiz_portable.exe` (taşınabilir):** kurulum gerektirmeyen tek dosya.
+
+Dosyalar imzalı olmadığı için Windows SmartScreen ilk açılışta uyarı gösterebilir. İstersen kaynak kodundan kendin derleyebilirsin.
 
 - **Taşı:** sol tuşla sürükle.
 - **Ayarlar:** monitöre çift tıkla, sağ tık menüsünü ya da tepsi ikonunu kullan.
-- **Kilitliyken:** tepsi ikonundan ya da `Nabiz.exe`'yi tekrar çalıştırarak ayarlara ulaş.
+- **Kilitliyken:** tepsi ikonundan ya da Nabız'ı tekrar çalıştırarak ayarlara ulaş.
 
-Ayarlar exe'nin yanındaki `settings.json` dosyasında durur. Başka bilgisayara ya da format sonrasına taşımak için ikisini birlikte kopyala; "Windows ile başlat" seçeneğini yeniden işaretlemen gerekir. Exe yazılamayan bir klasördeyse ayarlar `%APPDATA%\Nabiz` altına kaydedilir.
+Ayarlar exe'nin yanındaki `settings.json` dosyasında durur (kurulumda `%LOCALAPPDATA%\Programs\Nabiz`). Taşınabilir kopyayı başka bilgisayara ya da format sonrasına taşımak için ikisini birlikte kopyala; "Windows ile başlat" seçeneğini yeniden işaretlemen gerekir. Exe yazılamayan bir klasördeyse ayarlar `%APPDATA%\Nabiz` altına kaydedilir.
 
 ## Gereksinim
 
@@ -55,7 +58,7 @@ Windows 10 1607 veya üstü. GPU değeri için 1709+ ve güncel ekran kartı sü
 dotnet build src\Nabiz.csproj -c Release
 ```
 
-`build.ps1` aynı işi `%USERPROFILE%\dotnet-sdk` altındaki taşınabilir SDK ile yapar; başka yer için `-Sdk <klasör>`. İkon: `py -3.12 tools\make_icon.py`.
+`build.ps1` aynı işi `%USERPROFILE%\dotnet-sdk` altındaki taşınabilir SDK ile yapar; başka yer için `-Sdk <klasör>`. [Inno Setup 6](https://jrsoftware.org/isinfo.php) kuruluysa `NabizSetup.exe`'yi de üretir. İkon: `py -3.12 tools\make_icon.py`.
 
 Yeni dil eklemek için `src\Texts.En.cs` dosyasını kopyalayıp çevir, sınıfı `src\Texts.cs` içindeki `All` listesine ekle.
 

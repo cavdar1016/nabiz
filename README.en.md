@@ -23,15 +23,18 @@ I made it for my own use and am sharing it in case it is useful to someone else.
 
 ## Usage
 
-Download `Nabiz.exe` from [Releases](https://github.com/cavdar1016/nabiz/releases) and run it. It is a single file and needs no installation or administrator rights.
+Download one of these from [Releases](https://github.com/cavdar1016/nabiz/releases). Neither needs administrator rights:
 
-The exe is not signed, so Windows SmartScreen may show a warning the first time. You can also build it from source.
+- **`NabizSetup.exe` (installer):** adds Nabız to the Start menu, with an optional desktop shortcut and start with Windows. To update, install the new version over the old one; your settings are kept. Uninstall from Settings → Apps.
+- **`Nabiz_portable.exe` (portable):** a single file, nothing to install.
+
+The files are not signed, so Windows SmartScreen may show a warning the first time. You can also build it from source.
 
 - **Move:** drag with the left mouse button.
 - **Settings:** double-click the monitor, or use the right-click menu or the tray icon.
-- **While locked:** open settings from the tray icon or by running `Nabiz.exe` again.
+- **While locked:** open settings from the tray icon or by running Nabız again.
 
-Settings are stored in `settings.json` next to the exe. Copy both files to move to another PC, then tick "Start with Windows" again. If the folder is not writable, settings go to `%APPDATA%\Nabiz`.
+Settings are stored in `settings.json` next to the exe (`%LOCALAPPDATA%\Programs\Nabiz` when installed). To move the portable version to another PC, copy both files, then tick "Start with Windows" again. If the folder is not writable, settings go to `%APPDATA%\Nabiz`.
 
 ## Requirements
 
@@ -55,7 +58,7 @@ The .NET SDK is only needed for building:
 dotnet build src\Nabiz.csproj -c Release
 ```
 
-`build.ps1` does the same with a portable SDK in `%USERPROFILE%\dotnet-sdk`; use `-Sdk <folder>` for another location. Code comments are in Turkish.
+`build.ps1` does the same with a portable SDK in `%USERPROFILE%\dotnet-sdk`; use `-Sdk <folder>` for another location. With [Inno Setup 6](https://jrsoftware.org/isinfo.php) installed it also creates `NabizSetup.exe`. Code comments are in Turkish.
 
 To add a language, copy and translate `src\Texts.En.cs`, then add the class to the `All` list in `src\Texts.cs`.
 

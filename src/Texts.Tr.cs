@@ -133,7 +133,7 @@ namespace Nabiz
         public override string LimitInvalid => "Yalnızca tam sayı yaz ya da otomatik için boş bırak.";
         public override string BehaviorHeading => "Davranış";
         public override string LockLabel => "Kilitle: tıklamalar alttaki pencereye geçsin";
-        public override string LockHint => "Kilitliyken ayarları tepsi ikonundan ya da Nabiz.exe'yi tekrar çalıştırarak açarsın.";
+        public override string LockHint => "Kilitliyken ayarları tepsi ikonundan ya da Nabız'ı tekrar çalıştırarak açarsın.";
         public override string StartupLabel => "Windows ile başlat";
         public override string StartupFailed(string reason) => "Windows ile başlatma ayarı değiştirilemedi: " + reason;
     }

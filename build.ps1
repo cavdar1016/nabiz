@@ -1,4 +1,4 @@
-# Nabiz.exe üretir. Kullanım: .\build.ps1  (gerekirse -Sdk <klasör>)
+# Nabiz_portable.exe ve (Inno Setup 6 kuruluysa) NabizSetup.exe üretir. Kullanım: .\build.ps1  (gerekirse -Sdk <klasör>)
 # SDK yalnızca derlemek için gerekir; üretilen exe'nin ona ihtiyacı yoktur.
 param([string]$Sdk = "$env:USERPROFILE\dotnet-sdk")
 $ErrorActionPreference = 'Stop'
@@ -17,5 +17,13 @@ $env:DOTNET_GENERATE_ASPNET_CERTIFICATE = 'false'
 & $dotnet build "$PSScriptRoot\src\Nabiz.csproj" -c Release --disable-build-servers
 if ($LASTEXITCODE -ne 0) { throw 'Derleme başarısız.' }
 
-Copy-Item "$PSScriptRoot\src\bin\Release\net462\Nabiz.exe" "$PSScriptRoot\Nabiz.exe" -Force
-Get-Item "$PSScriptRoot\Nabiz.exe" | Select-Object FullName, Length
+Copy-Item "$PSScriptRoot\src\bin\Release\net462\Nabiz.exe" "$PSScriptRoot\Nabiz_portable.exe" -Force
+
+$iscc = "${env:ProgramFiles(x86)}", $env:ProgramFiles, "$env:LOCALAPPDATA\Programs" |
+    ForEach-Object { Join-Path $_ 'Inno Setup 6\ISCC.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1
+if ($iscc) {
+    & $iscc /Qp "$PSScriptRoot\installer\nabiz.iss"
+    if ($LASTEXITCODE -ne 0) { throw 'Kurulum dosyası üretilemedi.' }
+} else { Write-Warning 'Inno Setup 6 yok, kurulum dosyası üretilmedi: winget install --id JRSoftware.InnoSetup' }
+
+Get-Item "$PSScriptRoot\Nabiz_portable.exe", "$PSScriptRoot\NabizSetup.exe" -ErrorAction Ignore | Select-Object FullName, Length

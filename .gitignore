@@ -1,4 +1,6 @@
 bin/
 obj/
 /Nabiz.exe
+/Nabiz_portable.exe
+/NabizSetup.exe
 /settings.json

@@ -133,7 +133,7 @@ namespace Nabiz
         public override string LimitInvalid => "Enter a whole number, or leave empty for automatic.";
         public override string BehaviorHeading => "Behavior";
         public override string LockLabel => "Lock: let clicks pass through to the window below";
-        public override string LockHint => "While locked, open settings from the tray icon or by running Nabiz.exe again.";
+        public override string LockHint => "While locked, open settings from the tray icon or by running Nabız again.";
         public override string StartupLabel => "Start with Windows";
         public override string StartupFailed(string reason) => "Could not change the Start with Windows setting: " + reason;
     }
