@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Windows 10 1607+ ile hazır gelen sürüm; hedef PC'de kurulum gerekmez. -->
+    <TargetFramework>net462</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Nabiz</AssemblyName>
+    <RootNamespace>Nabiz</RootNamespace>
+    <Product>Nabız</Product>
+    <AssemblyTitle>Nabız</AssemblyTitle>
+    <Version>1.4.0</Version>
+    <ApplicationIcon>nabiz.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DebugType>none</DebugType>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Tek dosya: yanında .config üretme. -->
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Runtime.Serialization" />
+    <EmbeddedResource Include="nabiz.ico" LogicalName="nabiz.ico" />
+  </ItemGroup>
+</Project>
